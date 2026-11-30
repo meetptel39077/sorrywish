@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I'm Sorry ❤️</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(135deg,#ffd6e7,#f8c6d8,#ffe8ef);
+  font-family: 'Segoe UI', sans-serif;
+  text-align: center;
+}
+.card {
+  background: white;
+  padding: 40px 25px;
+  width: 90%;
+  max-width: 420px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #b95e8050;
+}
+.emoji {
+  font-size: 65px;
+}
+h1 {
+  color: #e75480;
+}
+p {
+  color: #666;
+  font-size: 17px;
+  line-height: 1.6;
+}
+button {
+  display: block;
+  width: 100%;
+  padding: 15px;
+  margin: 15px 0;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  transition: .3s;
+}
+button:hover {
+  transform: scale(1.04);
+}
+.yes {
+  background: #ff75a9;
+  color: white;
+}
+.no {
+  background: #ffe1ec;
+  color: #d63370;
+}
+#result {
+  display: none;
+  margin-top: 20px;
+  color: #e75480;
+  font-weight: bold;
+  font-size: 19px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div class="emoji">🥺💗</div>
+
+  <h1>I'm Sorry!</h1>
+
+  <p>
+    I know, maybe I made a mistake.<br>
+    But I really didn't mean to hurt you.
+    <br><br>
+    So, can you please tell me...
+  </p>
+
+  <h3>Are you still angry with me? 🥹</h3>
+
+  <button class="yes" onclick="choose('Yaa, mane nahi khotu laagyu 😊')">
+    Yaa, mane nahi khotu laagyu 😊
+  </button>
+
+  <button class="no" onclick="choose('Atthe, mare 😁')">
+    Atthe, mare 😁
+  </button>
+
+  <div id="result"></div>
+</div>
+
+<script>
+function choose(answer) {
+  const result = document.getElementById("result");
+
+  result.style.display = "block";
+  result.innerHTML =
+    "Your answer: " + answer + "<br>Thank you for replying! 💗";
+
+  // Save selection on this browser
+  localStorage.setItem("herAnswer", answer);
+
+  // Optional: send selection to your server here
+  console.log("She selected:", answer);
+}
+</script>
+
+</body>
+</html>
